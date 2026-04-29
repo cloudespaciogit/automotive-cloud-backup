@@ -1,0 +1,95 @@
+<template>
+    <lightning-card footer="" title="">
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+
+                    <c-feature-child
+                    heading="Sales Agreements" 
+                    image="standard:people" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Track your customers’ compliance based on planned and actual revenue and quantity metrics. Go to the Sales Agreement list view to explore." 
+                    link-in-new-tab={pass_false}
+                    object-name="SalesAgreement"
+                    object-id={saId}
+                    no-record={no_sa}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Advanced Account Forecasting" 
+                    image="standard:forecasts" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Get holistic forecasts for your accounts' new and existing products. Advanced account forecasts are based on opportunities, orders, sales agreements, historical orders, and other custom measures that you define. Go to an account’s Advanced Forecast tab to check it out." 
+                    link-in-new-tab={pass_false}
+                    object-name="AdvAcctForecastSetUse"
+                    object-id={aafId}
+                    no-record={no_aaf_partner}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Account Manager Targets" 
+                    image="standard:sales_cadence_target" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="View and create targets for currency or non-currency measure types, and assign specific target percentages to your team members. Go to an account’s Account Manager Target tab to check it out." 
+                    link-in-new-tab={pass_false}
+                    object-name="Account"
+                    object-id={accountId}
+                    no-record={no_account}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Program Based Business" 
+                    image="standard:channel_programs" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Use Program Based Business to generate forecasts for products based on your customers’ programs. Go to a program to check it out." 
+                    link-in-new-tab={pass_false}
+                    object-name="ManufacturingProgram"
+                    object-id={mfgPrdId}
+                    no-record={no_mfg_prg}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Warranty Terms" 
+                    image="standard:product_warranty_term" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Record details of the labor, parts, expenses, and exchange options that you provide to rectify issues with your products. Go to a warranty term record to check it out." 
+                    link-in-new-tab={pass_false}
+                    object-name="WarrantyTerm"
+                    object-id={warrantyId}
+                    no-record={no_warranty}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Partner Visits" 
+                    image="standard:partners" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Schedule visits to dealer and distributor locations with Partner Visit Management. Complete tasks for the visit and capture critical performance metrics to help your business grow." 
+                    link-in-new-tab={pass_false}
+                    object-name="Visit"
+                    object-id={visitId}
+                    no-record={no_visit}
+                    link-reference="standard__recordPage"></c-feature-child>   
+
+                <c-feature-child
+                heading="Asset Service Console" 
+                image="standard:asset_object" 
+                app="standard__WarrantyLifecycleMgmt"
+                app-text="Help your customer service representatives get a unified view of the assets through the Asset Service Console. The console helps track key milestones related to an asset, get alerts on its activities, and view services performed on it" 
+                link-in-new-tab={pass_true}
+                object-name="Asset"
+                link-reference="standard__objectPage"></c-feature-child>
+
+                <c-feature-child
+                heading="Fleet Management" 
+                image="standard:groups" 
+                app="c__Automotive_Cloud_Inapp_Learning"
+                app-text="Manage Fleets of Vehicles in Automotive Cloud with Fleet features. Monitor your fleet operations, track the key activities of your fleets of vehicles and capture key information about the participants involved in all stages of a fleet’s lifecycle." 
+                link-in-new-tab={pass_true}
+                object-name="FleetAsset"
+                link-reference="standard__objectPage"></c-feature-child>
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,114 @@
+<template>
+    <lightning-card footer="" title="">
+        <h1 class="slds-text-heading_medium">{welcome_text}</h1>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+
+                    <c-feature-child
+                    heading="Object Hierarchy Mapping" 
+                    image="standard:asset_object" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Create field mappings between objects in a custom tab. These mappings help you convert Opportunities to Sales Agreements and define relationships between Transaction Journal and aggregate objects used in Rebate Management." 
+                    page="Configure_Mappings"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__navItemPage"></c-feature-child> 
+
+                    <c-feature-child
+                    heading="Advanced Account Forecast Product Category" 
+                    image="standard:data_mapping" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Extend the default Data Processing Engine templates that work with advanced account forecasting to generate forecasts at any level in the product category hierarchy. Run a flow, then go to the Advanced Account Forecasting page in Setup to see the Sample Forecast Set for Category Hierarchy." 
+                    url="/lightning/setup/DataProcessingEngine/home"
+                    link-in-new-tab={pass_true}
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_aaf_product_category.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <template if:false={no_flow_definition}>
+                    <c-feature-child
+                    heading="Advanced Account Forecast Revenue Measures" 
+                    image="standard:metrics" 
+                    app-text="Extend the default Data Processing Engine templates that work with advanced account forecasting to generate forecasts for key revenue measures. Run a flow, then go to the Advanced Account Forecasting page in Setup to see the Sample Forecast Set for Revenue Metrics." 
+                    url={flowDefinitionId}
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_actuals_dpe_parent.htm&amp;type=5"
+                    link-in-new-tab={pass_false}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Data Processing Engine Edit" 
+                    image="standard:record_update" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Let admins easily edit Data Processing Engine definitions to add grouping add aggregation logic. Use this point-and-click solution to map fields between Transaction Journal and Rebate Member Product Aggregate objects." 
+                    page="DPE_Edit"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__navItemPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Data Processing Engine Debug" 
+                    image="custom:custom34" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Let admins easily optimize Data Processing Engine definition by tracking the count of records that pass through its nodes. Also, visualize a definition to explore its interlinked nodes and plan customizations." 
+                    page="Debug_DPE"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__navItemPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Product Registration App" 
+                    image="custom:custom18" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Product Registration app helps register assets, associate assets with accounts and contacts, and assign asset warranties." 
+                    secondary-text-present={pass_true}
+                    secondary-text="Note: Ensure to deactivate and reactivate the OmniScript to enable functionality for this application."
+                    page="ProductRegistration"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__navItemPage"></c-feature-child>
+
+                    <template if:false={no_dpe_definition}>
+                        <c-feature-child
+                        heading="Actual Recalculation Using DPE" 
+                        image="standard:flow" 
+                        app-text="The Calculate Actuals Using Data Processing Engine prebuilt app helps automatically calculate actual quantity and actual revenue of sales agreements using a Data Processing Engine definition." 
+                        link-in-new-tab={pass_false}
+                        url={dpeDefinitionURL}
+                        help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_actuals_dpe_parent.htm&amp;type=5"
+                        link-reference="standard__webPage"></c-feature-child>
+                    </template>
+
+                    <c-feature-child
+                    heading="Account Hierarchy"
+                    image="standard:hierarchy" 
+                    app-text="Account Hierarchy Forecasting app allows a customer to generate forecast data for the anchor account and the child accounts in the account hierarchy."
+                    url="/lightning/setup/AdvancedAccountForecastSettings/home"
+                    link-in-new-tab={pass_true}
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_account_hierarchy_forecasting_parent.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Opportunity Line Item Schedule DPE"
+                    image="standard:opportunity" 
+                    link-in-new-tab={pass_true}
+                    app-text="Opportunity line item schedule DPE app helps customer generate opportunity quantity and revenue data for the account based on Opportunity product schedules defined on an opportunity product. This enables them to view the forecasts from opportunity accurately."
+                    url="/lightning/setup/DataProcessingEngine/home"
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_opptylineitemschedules_parent.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <template if:false={no_contact}>
+                        <c-feature-child
+                        heading="Order Visibility" 
+                        app="standard__ManufacturingServiceConsole"
+                        image="standard:orders" 
+                        app-text="Order Visibility App enables users to be able to track the order status through the Service Console or Experience Cloud Site." 
+                        link-in-new-tab={pass_true}
+                        object-name="SalesAgreement"
+                        object-id={contactId}
+                        link-reference="standard__recordPage"></c-feature-child>
+                    </template>
+
+                </template>   
+            
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

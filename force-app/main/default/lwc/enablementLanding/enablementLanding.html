@@ -1,0 +1,102 @@
+<template>
+    <lightning-card footer="" title="">
+        <h1 class="slds-text-heading_medium">{welcome_text}</h1>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <p class="c-description">{help_heading}</p>
+                    
+                    <c-feature-child
+                    heading="Help Docs" 
+                    app-text="Explore the help documentation to learn about, configure, and work with Automotive Cloud" 
+                    image="standard:events" 
+                    link-in-new-tab={pass_true}
+                    url="https://help.salesforce.com/s/articleView?id=sf.auto_cloud.htm&amp;type=5"
+                    ext-link-present={pass_true}
+                    ext-link="https://help.salesforce.com/s/articleView?id=sf.auto_cloud.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Developer Docs" 
+                    image="standard:apex"
+                    app-text="Browse through the Developer docs to understand the objects and APIs used by Automotive Cloud" 
+                    url="https://developer.salesforce.com/docs/atlas.en-us.automotive_cloud.meta/automotive_cloud/dev_guide.htm"
+                    ext-link-present={pass_true}
+                    ext-link="https://developer.salesforce.com/docs/atlas.en-us.automotive_cloud.meta/automotive_cloud/dev_guide.htm"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <p class="c-description">{trailhead_heading}</p>
+                    
+                    <c-feature-child
+                    heading="Automotive Cloud Foundation" 
+                    image="standard:trailhead" 
+                    app-text="Explore the key features of Automotive Cloud" 
+                    link-in-new-tab={pass_true}
+                    ext-link-present={pass_true}
+                    ext-link="https://trailhead.salesforce.com/content/learn/modules/automotive-cloud-foundations"
+                    url="https://trailhead.salesforce.com/content/learn/modules/automotive-cloud-foundations"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+                    <p class="c-description">{video_heading}</p>
+                    
+                    <c-feature-child
+                    heading="Vehicle Inventory Search in Automotive Cloud" 
+                    image="standard:search" 
+                    app-text="Learn the concepts of Vehicle Inventory Search in Automotive Cloud, and understand the key steps in a typical workflow" 
+                    link-in-new-tab={pass_true}
+                    url="https://salesforce.vidyard.com/watch/Px9MCbjqLPuTwHyCNMhm8j"
+                    ext-link-present={pass_true}
+                    ext-link="https://salesforce.vidyard.com/watch/Px9MCbjqLPuTwHyCNMhm8j"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Walkthrough of Vehicle Inventory Search in Automotive Cloud" 
+                    image="standard:forecasts"
+                    app-text="See how admins and sales managers use the Vehicle Inventory Search feature in Automotive Cloud" 
+                    url="https://salesforce.vidyard.com/watch/pXp6ThgFaYS9KU6tT6kFQA"
+                    ext-link-present={pass_true}
+                    ext-link="https://salesforce.vidyard.com/watch/pXp6ThgFaYS9KU6tT6kFQA"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Foundations of Partner Visit Management in Automotive Cloud" 
+                    image="standard:visits"
+                    app-text="Learn about the capabilities of Partner Visit Management in Automotive Cloud and how different personas can use the feature."
+                    url="https://salesforce.vidyard.com/watch/FbmbdrWfz2aqhrUyxu1Qci"
+                    ext-link-present={pass_true}
+                    ext-link="https://salesforce.vidyard.com/watch/FbmbdrWfz2aqhrUyxu1Qci"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Manage Partner Visits in Automotive Cloud" 
+                    image="standard:partners"
+                    app-text="Manage and perform visits in Automotive Cloud to evaluate dealer performance and compliance."
+                    url="https://salesforce.vidyard.com/watch/N3UwX12GGTPZLe2SwfTMof"
+                    ext-link-present={pass_true}
+                    ext-link="https://salesforce.vidyard.com/watch/N3UwX12GGTPZLe2SwfTMof"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

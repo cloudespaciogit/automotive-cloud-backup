@@ -1,0 +1,133 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <omnistudio-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </omnistudio-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <omnistudio-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></omnistudio-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <omnistudio-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+    border-radius:0;     " >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+         " >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element0block_element0" class="slds-col  slds-text-align_center  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="staf60000001GHFwock_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Ch1%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%7BLabel.ALOSRehashingProposal.UpdateProposalHeader%7D%3C/span%3E%3C/strong%3E%3C/h1%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="staf60000001GHFwock_element0block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cp%3E%7BLabel.ALOSRehashingProposal.UpdateProposalDesc%7D%3C/p%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element2block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element0" class="slds-col  slds-text-align_center slds-p-vertical_xx-small slds-p-horizontal_x-small  slds-large-size_2-of-12  slds-medium-size_2-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#000000;      
+    border-radius:24px;    color:#FFFFFF; border-style: solid; border-width: 1px;" ><omnistudio-flex-action data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "staf60000001GHFwock_element0block_element2block_element0block_element0_child flexActionElement" 
+        data-action-element-class="staf60000001GHFwock_element0block_element2block_element0block_element0_child" data-action-key="staf60000001GHFwock_element0block_element2block_element0block_element0" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="bloWs00f6000009pm8g"   state-obj={record}  card={card}  record={record}  label="\{Label.ALOSRehashingProposal.UpdateProposalCancelButton}"  icon-name="standard-default"  action-list='\[{"key":"1731064006747-d29wj52g8","label":"Action","draggable":true,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731590890035","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"close_modal","subType":"PubSub","message":"close"},"actionIndex":0}]'  display-as-button="true"  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"}}'  icon-color="#FFFFFF"  flyout-channel=""  theme="slds"  ></omnistudio-flex-action>
+      </div><div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_8-of-12  " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element2" class="slds-col  slds-text-align_center slds-p-vertical_xx-small slds-p-horizontal_x-small  slds-large-size_2-of-12  slds-medium-size_2-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#000000;      
+    border-radius:24px;    color:#FFFFFF; border-style: solid; border-width: 1px;" ><omnistudio-flex-action data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "staf60000001GHFwock_element0block_element2block_element0block_element2_child flexActionElement" 
+        data-action-element-class="staf60000001GHFwock_element0block_element2block_element0block_element2_child" data-action-key="staf60000001GHFwock_element0block_element2block_element0block_element2" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="refreshaction"   state-obj={record}  card={card}  record={record}  label="\{Label.ALOSRehashingProposal.UpdateProposalYesButton}"  icon-name="standard-default"  action-list='\[{"key":"1729254506113-0bfle8rjk","label":"Action","draggable":true,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731937083141","type":"DataAction","displayName":"Action","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":\"\",\"ipMethod\":\"AssetLending_UpdateApplicationDetails\",\"vlocityAsync\":false,\"inputMap\":{\"applicationFormProductId\":\"{Parent.applicationFormProductId}\",\"RequestedAmount\":\"{Parent.AssetLendingConfigurator.RequestedAmount}\",\"DownPayment\":\"{Parent.AssetLendingConfigurator.DownPayment}\",\"Make\":\"{Parent.VehicleSelection.make}\",\"MSRP\":\"{Parent.VehicleSelection.MSRP}\",\"Trim\":\"{Parent.VehicleSelection.trim}\",\"Year\":\"{Parent.VehicleSelection.year}\",\"Model\":\"{Parent.VehicleSelection.model}\"},\"jsonMap\":\"{\\\"Parent.applicationFormProductId\\\":\\\"{Parent.applicationFormProductId}\\\",\\\"Parent.AssetLendingConfigurator.RequestedAmount\\\":\\\"{Parent.AssetLendingConfigurator.RequestedAmount}\\\",\\\"Parent.AssetLendingConfigurator.DownPayment\\\":\\\"{Parent.AssetLendingConfigurator.DownPayment}\\\",\\\"Parent.VehicleSelection.make\\\":\\\"{Parent.VehicleSelection.make}\\\",\\\"Parent.VehicleSelection.model\\\":\\\"{Parent.VehicleSelection.model}\\\",\\\"Parent.VehicleSelection.trim\\\":\\\"{Parent.VehicleSelection.trim}\\\",\\\"Parent.VehicleSelection.year\\\":\\\"{Parent.VehicleSelection.year}\\\",\\\"Parent.VehicleSelection.MSRP\\\":\\\"{Parent.VehicleSelection.MSRP}\\\"}\"},\"orderBy\":{\"name\":\"\",\"isReverse\":\"\"},\"contextVariables\":[{\"name\":\"Parent.applicationFormProductId\",\"val\":\"\",\"id\":4},{\"name\":\"Parent.AssetLendingConfigurator.RequestedAmount\",\"val\":\"\",\"id\":31},{\"name\":\"Parent.AssetLendingConfigurator.DownPayment\",\"val\":\"\",\"id\":35},{\"name\":\"Parent.VehicleSelection.make\",\"val\":\"\",\"id\":36},{\"name\":\"Parent.VehicleSelection.model\",\"val\":\"\",\"id\":39},{\"name\":\"Parent.VehicleSelection.trim\",\"val\":\"\",\"id\":41},{\"name\":\"Parent.VehicleSelection.year\",\"val\":\"\",\"id\":43},{\"name\":\"Parent.VehicleSelection.MSRP\",\"val\":\"\",\"id\":45}]}"},"actionIndex":0},{"key":"1731936912271-iwf41dt7i","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731937067963","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Application_Form_Product"},"hasExtraParams":true,"targetParams":{"c__ContextId":"{Parent.applicationFormProductId}"}},"actionIndex":1}]'  display-as-button="true"  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"}}'  icon-color="#FFFFFF"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <omnistudio-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+    border-radius:0;     " >
+    <omnistudio-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+         " >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element0block_element0" class="slds-col  slds-text-align_center  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><omnistudio-output-field data-style-id="staf60000001GHFwock_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Ch1%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%7BLabel.ALOSRehashingProposal.UpdateProposalHeader%7D%3C/span%3E%3C/strong%3E%3C/h1%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><omnistudio-output-field data-style-id="staf60000001GHFwock_element0block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cp%3E%7BLabel.ALOSRehashingProposal.UpdateProposalDesc%7D%3C/p%3E"  theme="slds"  ></omnistudio-output-field>
+      </div>
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element2block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element0" class="slds-col  slds-text-align_center slds-p-vertical_xx-small slds-p-horizontal_x-small  slds-large-size_2-of-12  slds-medium-size_2-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#000000;      
+    border-radius:24px;    color:#FFFFFF; border-style: solid; border-width: 1px;" ><omnistudio-flex-action data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "staf60000001GHFwock_element0block_element2block_element0block_element0_child flexActionElement" 
+        data-action-element-class="staf60000001GHFwock_element0block_element2block_element0block_element0_child" data-action-key="staf60000001GHFwock_element0block_element2block_element0block_element0" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="bloWs00f6000009pm8g"   state-obj={record}  card={card}  record={record}  label="\{Label.ALOSRehashingProposal.UpdateProposalCancelButton}"  icon-name="standard-default"  action-list='\[{"key":"1731064006747-d29wj52g8","label":"Action","draggable":true,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731590890035","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"close_modal","subType":"PubSub","message":"close"},"actionIndex":0}]'  display-as-button="true"  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"}}'  icon-color="#FFFFFF"  flyout-channel=""  theme="slds"  ></omnistudio-flex-action>
+      </div><div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_8-of-12  " data-rindex={rindex} style="" >
+    <omnistudio-block data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></omnistudio-block>
+    </div><div data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element2" class="slds-col  slds-text-align_center slds-p-vertical_xx-small slds-p-horizontal_x-small  slds-large-size_2-of-12  slds-medium-size_2-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#000000;      
+    border-radius:24px;    color:#FFFFFF; border-style: solid; border-width: 1px;" ><omnistudio-flex-action data-style-id="staf60000001GHFwock_element0block_element2block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "staf60000001GHFwock_element0block_element2block_element0block_element2_child flexActionElement" 
+        data-action-element-class="staf60000001GHFwock_element0block_element2block_element0block_element2_child" data-action-key="staf60000001GHFwock_element0block_element2block_element0block_element2" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="refreshaction"   state-obj={record}  card={card}  record={record}  label="\{Label.ALOSRehashingProposal.UpdateProposalYesButton}"  icon-name="standard-default"  action-list='\[{"key":"1729254506113-0bfle8rjk","label":"Action","draggable":true,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731937083141","type":"DataAction","displayName":"Action","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":\"\",\"ipMethod\":\"AssetLending_UpdateApplicationDetails\",\"vlocityAsync\":false,\"inputMap\":{\"applicationFormProductId\":\"{Parent.applicationFormProductId}\",\"RequestedAmount\":\"{Parent.AssetLendingConfigurator.RequestedAmount}\",\"DownPayment\":\"{Parent.AssetLendingConfigurator.DownPayment}\",\"Make\":\"{Parent.VehicleSelection.make}\",\"MSRP\":\"{Parent.VehicleSelection.MSRP}\",\"Trim\":\"{Parent.VehicleSelection.trim}\",\"Year\":\"{Parent.VehicleSelection.year}\",\"Model\":\"{Parent.VehicleSelection.model}\"},\"jsonMap\":\"{\\\"Parent.applicationFormProductId\\\":\\\"{Parent.applicationFormProductId}\\\",\\\"Parent.AssetLendingConfigurator.RequestedAmount\\\":\\\"{Parent.AssetLendingConfigurator.RequestedAmount}\\\",\\\"Parent.AssetLendingConfigurator.DownPayment\\\":\\\"{Parent.AssetLendingConfigurator.DownPayment}\\\",\\\"Parent.VehicleSelection.make\\\":\\\"{Parent.VehicleSelection.make}\\\",\\\"Parent.VehicleSelection.model\\\":\\\"{Parent.VehicleSelection.model}\\\",\\\"Parent.VehicleSelection.trim\\\":\\\"{Parent.VehicleSelection.trim}\\\",\\\"Parent.VehicleSelection.year\\\":\\\"{Parent.VehicleSelection.year}\\\",\\\"Parent.VehicleSelection.MSRP\\\":\\\"{Parent.VehicleSelection.MSRP}\\\"}\"},\"orderBy\":{\"name\":\"\",\"isReverse\":\"\"},\"contextVariables\":[{\"name\":\"Parent.applicationFormProductId\",\"val\":\"\",\"id\":4},{\"name\":\"Parent.AssetLendingConfigurator.RequestedAmount\",\"val\":\"\",\"id\":31},{\"name\":\"Parent.AssetLendingConfigurator.DownPayment\",\"val\":\"\",\"id\":35},{\"name\":\"Parent.VehicleSelection.make\",\"val\":\"\",\"id\":36},{\"name\":\"Parent.VehicleSelection.model\",\"val\":\"\",\"id\":39},{\"name\":\"Parent.VehicleSelection.trim\",\"val\":\"\",\"id\":41},{\"name\":\"Parent.VehicleSelection.year\",\"val\":\"\",\"id\":43},{\"name\":\"Parent.VehicleSelection.MSRP\",\"val\":\"\",\"id\":45}]}"},"actionIndex":0},{"key":"1731936912271-iwf41dt7i","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1731937067963","type":"Custom","displayName":"Action","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Application_Form_Product"},"hasExtraParams":true,"targetParams":{"c__ContextId":"{Parent.applicationFormProductId}"}},"actionIndex":1}]'  display-as-button="true"  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"}}'  icon-color="#FFFFFF"  theme="slds"  ></omnistudio-flex-action>
+      </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div></omnistudio-block>
+    </div>
+        </div>
+      </omnistudio-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <omnistudio-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </omnistudio-action>
+  
+            <omnistudio-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </omnistudio-action>
+            </div>
+          </template>

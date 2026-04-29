@@ -1,0 +1,64 @@
+<template>
+    <lightning-card footer="" title="">
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+
+                    <c-feature-child
+                    heading="Product Registration App" 
+                    image="custom:custom18" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Product Registration app helps register assets, associate assets with accounts and contacts, and assign asset warranties." 
+                    secondary-text-present={pass_true}
+                    secondary-text="Note: Ensure to deactivate and reactivate the OmniScript to enable functionality for this application."
+                    page="ProductRegistration"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__navItemPage"></c-feature-child>
+
+                    <template if:false={no_dpe_definition}>
+                        <c-feature-child
+                        heading="Actual Recalculation Using DPE" 
+                        image="standard:flow" 
+                        app-text="The Calculate Actuals Using Data Processing Engine prebuilt app helps automatically calculate actual quantity and actual revenue of sales agreements using a Data Processing Engine definition." 
+                        link-in-new-tab={pass_false}
+                        url={dpeDefinitionURL}
+                        help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_actuals_dpe_parent.htm&amp;type=5"
+                        link-reference="standard__webPage"></c-feature-child>
+                    </template>
+
+                    <c-feature-child
+                    heading="Account Hierarchy"
+                    image="standard:hierarchy" 
+                    app-text="Account Hierarchy Forecasting app allows a customer to generate forecast data for the anchor account and the child accounts in the account hierarchy."
+                    url="/lightning/setup/AdvancedAccountForecastSettings/home"
+                    link-in-new-tab={pass_true}
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_account_hierarchy_forecasting_parent.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Opportunity Line Item Schedule DPE"
+                    image="standard:opportunity" 
+                    link-in-new-tab={pass_true}
+                    app-text="Opportunity line item schedule DPE app helps customer generate opportunity quantity and revenue data for the account based on Opportunity product schedules defined on an opportunity product. This enables them to view the forecasts from opportunity accurately."
+                    url="/lightning/setup/DataProcessingEngine/home"
+                    help-url="https://help.salesforce.com/s/articleView?id=sf.mfg_opptylineitemschedules_parent.htm&amp;type=5"
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <template if:false={no_contact}>
+                        <c-feature-child
+                        heading="Order Visibility" 
+                        app="standard__ManufacturingServiceConsole"
+                        image="standard:orders" 
+                        app-text="Order Visibility App enables users to be able to track the order status through the Service Console or Experience Cloud Site." 
+                        link-in-new-tab={pass_true}
+                        object-name="SalesAgreement"
+                        object-id={contactId}
+                        link-reference="standard__recordPage"></c-feature-child>
+                    </template>
+            
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

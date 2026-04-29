@@ -1,0 +1,82 @@
+<template>
+    <lightning-card footer="" title="">
+        <h1 class="slds-text-heading_medium">{welcome_text}</h1>
+
+        <div class="c-footer" >
+            <a href="/lightning/app/c__Automotive_Cloud_Inapp_Learning/n/Home">Return to Learning Home</a>
+        </div>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+
+                    <c-feature-child
+                    heading="Scheduler for Automotive" 
+                    image="standard:service_appointment" 
+                    app-text="Set up Salesforce Scheduler in Automotive Cloud and use the predefined OmniScript-based scheduling flows to help users create test drive and vehicle service appointments." 
+                    link-in-new-tab={pass_true}
+                    object-name="Vehicle"
+                    object-id={vehicleSchId}
+                    no-record={no_vehiclesch}
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    inside-link-present={pass_true}
+                    inside-link-before-text="To finish setting up your site, perform the following steps after spinning the org - "
+                    inside-link-text="Setup"
+                    inside-link="/lightning/setup/NavigationMenus/home"
+                    inside-link-after-text=""
+                    inside-link2-present={pass_true}
+                    inside-link2-before-text="1. Create a Connected App &amp; a Named Credential (Learn more with "
+                    inside-link2-text="Documentation"
+                    inside-link2="https://help.salesforce.com/s/articleView?id=sf.auto_scheduler_named_credential.htm&amp;type=5"
+                    inside-link2-after-text=")"
+                    list-text-present={pass_true}
+                    list-item1="2. Recalculate the sharing rules for the objects you want to expose on the expereince cloud site. To do this, navigate to the Setup -> Sharing Settings (For example: Service Resource, Service Territory &amp; Work Type)"
+                    list-item2="3. Publish the Experince Cloud site to see scheduler in action in the portal. "
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Events and Milestones" 
+                    image="standard:event" 
+                    app-text="Manage your asset milestones, life events, or business milestones for a vehicle, contact, or account. Use this information for follow-up actions, business processes, and reports." 
+                    url="/lightning/setup/ObjectManager/PersonLifeEvent/Details/view"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Timelines" 
+                    image="standard:timeslot"
+                    app-text="Track key events and activities related to a vehicle by setting up Timelines." 
+                    url="/lightning/setup/Timeline/home"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Relationship Cards" 
+                    image="standard:relationship" 
+                    app-text="Use Relationship Cards to show key stakeholder information related to a vehicle." 
+                    url="/lightning/setup/RelationshipCardTypeManager/home"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Record Alerts" 
+                    image="standard:record_create" 
+                    app-text="Get alerted to record changes with timely notifications." 
+                    url="/lightning/setup/RecordAlertSetup/home"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+                    
+                    <c-feature-child
+                    heading="Interest Tags" 
+                    image="standard:stage" 
+                    app-text="Capture stakeholder interests and preferences by adding the Interest Tags component on the Lead, Opportunity, and Vehicle record pages." 
+                    url="/lightning/setup/InterestTagsSetup/home"
+                    link-in-new-tab={pass_true}
+                    link-reference="standard__webPage"></c-feature-child>
+
+
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

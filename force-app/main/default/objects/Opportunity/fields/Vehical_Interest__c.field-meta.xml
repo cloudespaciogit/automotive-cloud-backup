@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Vehical_Interest__c</fullName>
+    <label>Vehical Interest</label>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Punch</fullName>
+                <default>false</default>
+                <label>Punch</label>
+            </value>
+            <value>
+                <fullName>Naxon</fullName>
+                <default>false</default>
+                <label>Naxon</label>
+            </value>
+            <value>
+                <fullName>Harrier</fullName>
+                <default>false</default>
+                <label>Harrier</label>
+            </value>
+            <value>
+                <fullName>Creta</fullName>
+                <default>false</default>
+                <label>Creta</label>
+            </value>
+            <value>
+                <fullName>Vitara breza</fullName>
+                <default>false</default>
+                <label>Vitara breza</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

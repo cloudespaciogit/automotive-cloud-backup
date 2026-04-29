@@ -1,0 +1,82 @@
+<template>
+    <template if:true={showError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_medium" role="alert">
+            <span class="slds-assistive-text">{utilLabel.ERRORLABEL}</span>
+            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="-Error">
+                <lightning-icon icon-name="utility:error" alternative-text="Error" title="Error" variant="inverse">
+                </lightning-icon>
+            </span>
+            <h2> {installationDateError}
+            </h2>
+            <div class="slds-notify__close">
+                <lightning-button-icon icon-name="utility:close"
+                    class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                    value="CloseError" variant="bare-inverse">
+                </lightning-button-icon>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showDateError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span class="slds-assistive-text">{utilLabel.ERRORLABEL}</span>
+            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="-Error">
+                <lightning-icon icon-name="utility:error" alternative-text="Error" title="Error" variant="inverse">
+                </lightning-icon>
+            </span>
+            <h2>{invalidStartDateError}</h2>
+            <div class="slds-notify__close">
+                <lightning-button-icon icon-name="utility:close"
+                    class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                    variant="bare-inverse">
+                </lightning-button-icon>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showStartDateError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span class="slds-assistive-text">{utilLabel.ERRORLABEL}</span>
+            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="-Error">
+                <lightning-icon icon-name="utility:error" alternative-text="Error" title="Error" variant="inverse">
+                </lightning-icon>
+            </span>
+            <h2>{blankStartDateError}</h2>
+            <div class="slds-notify__close">
+                <lightning-button-icon icon-name="utility:close"
+                    class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                    variant="bare-inverse">
+                </lightning-button-icon>
+            </div>
+        </div>
+    </template>
+
+    <template if:true={showFormatDateError}>
+        <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+            <span class="slds-assistive-text">{utilLabel.ERRORLABEL}</span>
+            <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="-Error">
+                <lightning-icon icon-name="utility:error" alternative-text="Error" title="Error" variant="inverse">
+                </lightning-icon>
+            </span>
+            <h2>{invalidDateFormatError}</h2>
+            <div class="slds-notify__close">
+                <lightning-button-icon icon-name="utility:close"
+                    class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                    variant="bare-inverse">
+                </lightning-button-icon>
+            </div>
+        </div>
+    </template>
+
+
+
+    <lightning-card title={title} icon-name="standard:record">
+       <omnistudio-data-table extraclass="slds-table_bordered" headerclass="slds-text-title_caps"
+            user-selectable-row={userSelectable} issearchavailable="true" issortavailable="true" pagesize="10"
+            pagelimit="1" columns={columns} records={data} onselectrow={handleSelect}    
+            onupdate={tableUpdateHandler}
+           row-level-edit = true
+            >
+        </omnistudio-data-table>
+    </lightning-card>
+</template>

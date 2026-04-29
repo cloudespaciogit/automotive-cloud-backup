@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>A Lightning Page Tab for the Product Registration app.</description>
+    <flexiPage>ProductRegistration</flexiPage>
+    <label>Product Registration</label>
+    <motif>Custom18: Form</motif>
+</CustomTab>

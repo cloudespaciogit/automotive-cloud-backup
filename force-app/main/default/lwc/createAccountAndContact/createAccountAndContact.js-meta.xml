@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>51.0</apiVersion>
+    <isExposed>true</isExposed>
+    <description>This Lightning Web Component bundle contains components in the Product Registration app that lets users create a new account or contact to be associated with an asset.</description>    
+    <runtimeNamespace>omnistudio</runtimeNamespace>
+</LightningComponentBundle>

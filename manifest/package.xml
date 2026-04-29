@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+
+```
+<!-- All Custom Objects + their fields + relationships -->
+<types>
+    <members>*</members>
+    <name>CustomObject</name>
+</types>
+
+<!-- Standard Object Customizations (VERY IMPORTANT) -->
+<types>
+    <members>Account</members>
+    <members>Asset</members>
+    <members>Contact</members>
+    <members>Opportunity</members>
+    <name>CustomObject</name>
+    <members>Vehicle</members>
+
+   
+
+</types>
+
+<!-- Flows -->
+<types>
+    <members>*</members>
+    <name>Flow</name>
+</types>
+
+<!-- Apex -->
+<types>
+    <members>*</members>
+    <name>ApexClass</name>
+</types>
+<types>
+    <members>*</members>
+    <name>ApexTrigger</name>
+</types>
+
+<!-- Lightning (LWC + Aura) -->
+<types>
+    <members>*</members>
+    <name>LightningComponentBundle</name>
+</types>
+<types>
+    <members>*</members>
+    <name>AuraDefinitionBundle</name>
+</types>
+
+<!-- Layouts -->
+<types>
+    <members>*</members>
+    <name>Layout</name>
+</types>
+
+<!-- Record Types -->
+<types>
+    <members>*</members>
+    <name>RecordType</name>
+</types>
+
+<!-- Permission Sets -->
+<types>
+    <members>*</members>
+    <name>PermissionSet</name>
+</types>
+
+<!-- Profiles (optional but useful) -->
+<types>
+    <members>*</members>
+    <name>Profile</name>
+</types>
+
+<!-- Tabs & Apps -->
+<types>
+    <members>*</members>
+    <name>CustomTab</name>
+</types>
+<types>
+    <members>*</members>
+    <name>CustomApplication</name>
+</types>
+
+<!-- Static Resources -->
+<types>
+    <members>*</members>
+    <name>StaticResource</name>
+</types>
+
+<!-- Lightning Pages -->
+<types>
+    <members>*</members>
+    <name>FlexiPage</name>
+</types>
+
+<!-- Validation Rules -->
+<types>
+    <members>*</members>
+    <name>ValidationRule</name>
+</types>
+
+<!-- Workflows -->
+<types>
+    <members>*</members>
+    <name>Workflow</name>
+</types>
+
+<version>66.0</version>
+```
+
+</Package>

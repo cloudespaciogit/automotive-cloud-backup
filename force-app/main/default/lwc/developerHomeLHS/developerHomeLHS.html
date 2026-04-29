@@ -1,0 +1,93 @@
+<template>
+    <lightning-card footer="" title="">
+        <h1 class="slds-text-heading_medium">{welcome_text}</h1>
+
+        <div class="c-footer" >
+            <a href="/lightning/app/c__Automotive_Cloud_Inapp_Learning/n/Home">Return to Learning Home</a>
+        </div>
+
+        <div class="c-container">
+            <lightning-layout>
+                <lightning-layout-item flexibility="auto" padding="around-small">
+
+                    <c-feature-child
+                    heading="Brands, Products, and Categories" 
+                    image="standard:brand" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Manage your product portfolio by grouping products into categories and creating business brands, vehicle definitions, and more." 
+                    link-in-new-tab={pass_false}
+                    object-name="ProductCategory"
+                    object-id={productCategoryId}
+                    no-record={no_product_category}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Vehicle Definitions " 
+                    image="custom:custom40"
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Create vehicle definitions to capture key specifications of a vehicle model." 
+                    link-in-new-tab={pass_false}
+                    no-record={no_vehicle_definition}
+                    object-name="VehicleDefinition"
+                    object-id={vehicleDefinitionId}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Leads" 
+                    image="standard:lead" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Enhance your lead management capabilities by capturing comprehensive lead information and retaining it when you convert the lead into an opportunity." 
+                    link-in-new-tab={pass_false}
+                    no-record={no_lead}
+                    object-name="Lead"
+                    object-id={leadId}
+                    link-reference="standard__recordPage"></c-feature-child>
+    
+                    <c-feature-child
+                    heading="Opportunities" 
+                    image="standard:opportunity" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Convert your leads into opportunities while retaining key information about a prospect’s preferences until a deal is finalized." 
+                    link-in-new-tab={pass_false}
+                    no-record={no_opportunity}
+                    object-name="Opportunity"
+                    object-id={opportunityId}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Vehicles" 
+                    image="custom:custom31" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Get a 360-degree view of all information about a vehicle on the default Vehicle record page." 
+                    link-in-new-tab={pass_false}
+                    no-record={no_vehicle}
+                    object-name="Vehicle"
+                    object-id={vehicleId}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                    <c-feature-child
+                    heading="Products and Locations" 
+                    image="standard:location" 
+                    app="c__Automotive_Cloud_Inapp_Learning"
+                    app-text="Track product availability and movement by creating locations, products, product items, and product transfers." 
+                    link-in-new-tab={pass_false}
+                    no-record={no_product}
+                    object-name="Product2"
+                    object-id={productId}
+                    link-reference="standard__recordPage"></c-feature-child>
+
+                <c-feature-child
+                heading="Vehicle Inventory Search &amp; Transfer" 
+                image="standard:search" 
+                app="Automotive"
+                app-text="Set up Criteria-Based Search and Filter features in Automotive Cloud to help users search, filter, group vehicle inventory data as well as transfer them to destination locations." 
+                url="/lightning/page/home"
+                help-url="https://help.salesforce.com/s/articleView?id=sf.auto_search_workflow.htm&amp;type=5 "
+                link-in-new-tab={pass_true}
+                link-reference="standard__webPage"></c-feature-child>
+
+                </lightning-layout-item>
+            </lightning-layout>
+        </div>
+    </lightning-card>
+</template>

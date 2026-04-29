@@ -1,0 +1,231 @@
+<template>
+
+    <template if:true={showError}>
+         <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+              <span class="slds-assistive-text">Error</span>
+              <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small" title="-Error">
+                   <lightning-icon icon-name="utility:error" alternative-text="Error" title="Error" variant="inverse"
+                        size="small">
+                   </lightning-icon>
+              </span>
+              <h2>
+                   {utilLabel.VALIDPRODUCTCODE}
+              </h2>
+              <div class="slds-notify__close">
+                   <lightning-button-icon icon-name="utility:close"
+                        class="slds-button slds-button_icon slds-button_icon-small slds-button_icon-inverse"
+                        variant="bare-inverse">
+                   </lightning-button-icon>
+              </div>
+         </div>
+    </template>
+
+
+    <div class="slds-p-around_none slds-m-top_x-small slds-m-bottom_medium slds-m-horizontal_none">
+         <lightning-layout multiple-rows vertical-align="center">
+
+              <lightning-layout-item size="12" small-device-size="12" medium-device-size="6" large-device-size="5">
+                   <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                             <div class="slds-combobox_container">
+                                  <div
+                                       class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-is-open">
+                                       <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                                            role="none">
+
+                                            <template if:true={isSearch}>
+                                                 <input type="text"
+                                                      class="slds-input slds-combobox__input slds-has-focus slds-combobox__input-value"
+                                                      id="combobox-id-15" aria-activedescendant="option"
+                                                      aria-autocomplete="list" aria-controls="listbox-id-16"
+                                                      aria-expanded="true" aria-haspopup="listbox" autocomplete="off"
+                                                      role="combobox" placeholder="Search..."
+                                                      onkeyup={callDataRaptor} />
+                                                 <span
+                                                      class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                      <lightning-icon icon-name="utility:search"
+                                                           alternative-text="Search" title="Search"
+                                                           variant="bare-inverse" size="x-small"></lightning-icon>
+                                                 </span>
+                                            </template>
+
+
+                                            <template if:false={isSearch}>
+
+
+
+                                                 <div data-key="pilldiv"
+                                                      class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_left-right"
+                                                      role="none">
+                                                           <span class="slds-icon_container slds-media__figure slds-icon_x-small slds-combobox__input-entity-icon"
+                                                           title="img">
+
+                                                           <img class="omni-image-preview"
+                                                                src={selectedProduct.DisplayUrl} >
+
+                                                           <span class="slds-assistive-text">{utilLabel.SELECTEDPRODUCT}</span>
+                                                      </span>
+
+                                                      <input type="text"
+                                                           class="slds-input slds-combobox__input slds-has-focus slds-combobox__input-value"
+                                                           id="combobox-id-16" aria-activedescendant="option"
+                                                           aria-autocomplete="list" aria-controls="listbox-id-16"
+                                                           aria-expanded="true" aria-haspopup="listbox"
+                                                           autocomplete="off" role="combobox" readonly
+                                                           value={selectedProduct.ProductName}
+                                                           onclick={removeRecordOnLookup} />
+                                                      <span
+                                                           class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                                                           <lightning-icon icon-name="utility:close"
+                                                                alternative-text="Close" title="Close"
+                                                                variant="bare-inverse" size="x-small"
+                                                                onclick={removeRecordOnLookup}></lightning-icon>
+                                                      </span>
+                                                 </div>
+                                            </template>
+                                       </div>
+
+                                       <template if:true={showDropdown}>
+
+                                            <div id="listbox-id-16"
+                                                 class="slds-dropdown slds-dropdown_length-with-icon-7 slds-dropdown_fluid"
+                                                 role="listbox">
+                                                 <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+
+                                                      <li role="presentation" class="slds-listbox__item">
+                                                           <div aria-selected="true" id="option0"
+                                                                class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_term slds-has-focus"
+                                                                role="option">
+                                                                <span
+                                                                     class="slds-media__figure slds-listbox__option-icon">
+                                                                     <span class="slds-icon_container slds-icon-utility-search"
+                                                                          title="Search for term: ">
+                                                                          <lightning-icon icon-name="utility:search"
+                                                                               alternative-text="Search" title="Search"
+                                                                               variant="bare-inverse" size="x-small">
+                                                                          </lightning-icon>
+
+                                                                          <span class="slds-assistive-text">{utilLabel.SEARCHFORTERM} </span>
+                                                                     </span>
+                                                                </span>
+                                                                <span class="slds-media__body">
+                                                                     <span
+                                                                          class="slds-listbox__option-text slds-listbox__option-text_entity">{myData}</span>
+                                                                </span>
+                                                           </div>
+                                                      </li>
+
+                                                      <template for:each={fetchedProdData} for:item="record">
+
+                                                           <li role="presentation" class="slds-listbox__item"
+                                                                key={record.ProductIdSF} onclick={optionsClickHandler}
+                                                                data-value={record.ProductIdSF}>
+
+                                                                <div id={record.ProductIdSF}
+                                                                     class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta"
+                                                                     role="option">
+                                                                     <span
+                                                                          class="slds-media__figure slds-listbox__option-icon">
+                                                                          <img class="omni-image-preview"
+                                                                               src={record.DisplayUrl} >
+
+                                                                     </span>
+                                                                     <span class="slds-media__body">
+                                                                          <span
+                                                                               class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                                                               <span>
+                                                                                    <mark>{record.ProductName}</mark></span>
+                                                                          </span>
+                                                                          <span
+                                                                               class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                                                               {record.ProductCode}</span>
+                                                                     </span>
+                                                                </div>
+                                                           </li>
+                                                      </template>
+                                                 </ul>
+                                            </div>
+                                       </template>
+                                  </div>
+                             </div>
+                        </div>
+                   </div>
+
+
+              </lightning-layout-item>
+
+
+              <lightning-layout-item class="slds-align_absolute-center" flexibility="auto" size="12"
+                   small-device-size="6" medium-device-size="12" large-device-size="1">
+                   {utilLabel.OR}
+              </lightning-layout-item>
+
+              <template if:false={scanButtonDisabled}>
+                   <lightning-layout-item flexibility="auto" size="12" small-device-size="7" medium-device-size="12"
+                        large-device-size="3">
+                        <button class="slds-button slds-button_brand slds-button_stretch"
+                             onclick={handleBeginScanClick}>
+                             <lightning-icon icon-name="utility:scan" alternative-text="Scan here"
+                                  variant="bare-inverse"></lightning-icon>
+                             <div class="slds-p-left_small">{utilLabel.SCANBARCODE}</div>
+                        </button>
+                   </lightning-layout-item>
+              </template>
+              <template if:true={scanButtonDisabled}>
+                   <lightning-layout-item flexibility="auto" size="12" small-device-size="7" medium-device-size="12"
+                        large-device-size="3">
+                        <button class="slds-button slds-button_brand slds-button_stretch" disabled>
+                             <lightning-icon icon-name="utility:scan" alternative-text="Scan here"></lightning-icon>
+                             <div class="slds-p-left_small">{utilLabel.SCANBARCODE}</div>
+                        </button>
+                   </lightning-layout-item>
+              </template>
+
+
+
+
+
+
+
+
+
+              <template if:true={selectedProduct}>
+                   <div class=" slds-grid slds-grid_vertical slds-p-around_small">
+              <div class="demo-only">
+                   <article class="slds-tile slds-hint-parent">
+                   <div class="slds-grid slds-grid_align-spread slds-has-flexi-truncate">
+                   <h3 class="slds-tile__title slds-text-title_bold slds-text-link slds-truncate" title={utilLabel.PRODUCTDETAILS}>
+                  {utilLabel.PRODUCTDETAILS}
+                   </h3>
+                    </div>
+                   <div class="slds-tile__detail">
+                   <dl class="slds-list_horizontal slds-wrap">
+                   <dt class="slds-item_label slds-text-color_weak " title="Name">{utilLabel.PRODUCTNAME} </dt>
+                   <dd class="slds-item_detail slds-text-color_default" title="Name">: {selectedProduct.ProductName}</dd>
+                   <dt class="slds-item_label slds-text-color_weak " title="Descreption">{utilLabel.PRODUCTDESC} </dt>
+                   <dd class="slds-item_detail slds-text-color_default " title="Description">: {selectedProduct.ProductDescription}</dd>
+                   <dt class="slds-item_label slds-text-color_weak " title="Second Label"> </dt>
+                   
+                       <lightning-layout-item padding="around-small" flexibility="auto" size="12" small-device-size="6" medium-device-size="3" large-device-size="3">
+                        <p class="slds-p-horizontal_small">
+                             <img class="omni-image-preview" src={selectedProduct.DisplayUrl} >
+                        </p>
+                  
+                   </lightning-layout-item>
+                        
+              </dl>
+                   </div>
+                   </article>
+                   </div>
+                   </div>
+
+
+
+              </template>
+
+         </lightning-layout>
+    </div>
+
+
+
+</template>
